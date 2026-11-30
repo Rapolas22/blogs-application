@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ModeToggle } from "./ui/mode-toggle";
-import Logo from "../features/auth/components/logo.tsx";
+import Logo from "./Logo";
 import { Button } from "./ui/button";
 
 export default function Header() {
@@ -9,7 +9,7 @@ export default function Header() {
       <header className="text-white p-4 border-b-2 border-border ">
         <div className="flex items-center justify-between">
           <Logo />
-          <nav className="flex items-center space-x-4">
+          <nav className=" flex items-center space-x-4">
             <ModeToggle />
             <Link to="/create">
               <Button

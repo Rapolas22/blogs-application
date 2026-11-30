@@ -1,13 +1,10 @@
 import type { Post } from "../../../types";
 import {
-  Dialog,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -16,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { Editor } from "@tinymce/tinymce-react";
 import type { FormFields } from "../createPost";
+import { useUpdatePost } from "@/features/post/hooks/useUpdatePost";
 
 type EditPostFormProps = {
   postId: number;
@@ -35,6 +33,7 @@ export async function fetchPostById(postId: number): Promise<Post> {
 }
 
 export default function EditPostForm({ postId }: EditPostFormProps) {
+  const mutation = useUpdatePost();
   const {
     register,
     control,
@@ -55,11 +54,7 @@ export default function EditPostForm({ postId }: EditPostFormProps) {
   });
 
   const updatePost: SubmitHandler<FormFields> = async (data) => {
-    const res = await fetch(`/api/patchPosts/${postId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
+    mutation.mutate({ postId, data });
   };
 
   return (
@@ -120,9 +115,13 @@ export default function EditPostForm({ postId }: EditPostFormProps) {
 
       <DialogFooter>
         <DialogClose render={<Button variant="outline">Cancel</Button>} />
-        <Button type="submit" disabled={isLoading}>
-          Save changes
-        </Button>
+        <DialogClose
+          render={
+            <Button variant="default" type="submit" disabled={isLoading}>
+              Save changes
+            </Button>
+          }
+        />
       </DialogFooter>
     </form>
   );

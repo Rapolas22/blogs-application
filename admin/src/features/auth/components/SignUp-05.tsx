@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import Logo from "./logo.tsx";
+import Logo from "@/components/Logo.tsx";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -46,11 +46,8 @@ export default function SignUpPage() {
   return (
     <div className="flex min-h-dvh items-center justify-center">
       <div className="flex flex-1 flex-col justify-center px-4 py-10 lg:px-6">
-        <div className="sm:mx-auto sm:w-full sm:max-w-md">
-          <Logo
-            aria-hidden={true}
-            className="mx-auto h-10 w-10 text-foreground dark:text-foreground"
-          />
+        <div className="sm:mx-auto sm:w-full sm:max-w-md flex flex-col items-center justify-center">
+          <Logo />
           <h3 className="mt-2 text-balance text-center font-bold text-foreground text-lg dark:text-foreground">
             Create an account for workspace
           </h3>

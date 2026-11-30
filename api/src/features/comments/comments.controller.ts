@@ -20,10 +20,12 @@ export const deletePostCommentById_delete = async (
 ) => {
   const commentId = Number(req.params.commentId);
   const comment = await getCommentById(commentId);
+  const isOwner = res.locals.userId === comment?.userId;
+  const isAdmin = res.locals.role === "ADMIN";
 
   if (!comment) throw new HttpError(404, "Comment not found");
 
-  if (comment.userId !== res.locals.userId) {
+  if (!isOwner && !isAdmin) {
     throw new HttpError(403, "Forbidden");
   }
 

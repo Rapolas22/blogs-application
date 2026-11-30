@@ -8,9 +8,10 @@ import {
   updateProduct_patch,
   userPagePostsFetch_get,
   userPageGetSinglePost_get,
+  togglePublish_patch,
 } from "./posts.controller";
 
-import { checkUser, requireAuth } from "../../middleware/authMiddleware";
+import { requireAuth } from "../../middleware/authMiddleware";
 
 const postsRouter: Router = express.Router();
 
@@ -21,23 +22,19 @@ postsRouter.delete(
   requireAuth(["ADMIN"]),
   postRemove_delete,
 );
-postsRouter.get(
-  "/getPosts/:id",
-  checkUser,
-  requireAuth(["ADMIN"]),
-  getPostById_get,
-);
+postsRouter.get("/getPosts/:id", requireAuth(["ADMIN"]), getPostById_get);
 postsRouter.patch(
   "/patchPosts/:id",
   requireAuth(["ADMIN"]),
   updateProduct_patch,
 );
+postsRouter.patch(
+  "/posts/:id/publish",
+  requireAuth(["ADMIN"]),
+  togglePublish_patch,
+);
 
 postsRouter.get("/user/posts", userPagePostsFetch_get);
-postsRouter.get(
-  "/user/posts/:id",
-  requireAuth(["ADMIN", "USER"]),
-  userPageGetSinglePost_get,
-);
+postsRouter.get("/user/posts/:id", userPageGetSinglePost_get);
 
 export default postsRouter;

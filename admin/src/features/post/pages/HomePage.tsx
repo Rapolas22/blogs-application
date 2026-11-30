@@ -1,33 +1,17 @@
 import Header from "@/components/header";
 import Card from "../../card/pages/Card";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { deletePost, getPosts } from "../api";
+import { usePosts } from "../hooks/usePosts";
+import { usePostRemove } from "../hooks/usePostRemove";
 
 export default function HomePage() {
-  const queryClient = useQueryClient();
+  const { data: posts, isPending, error, isError } = usePosts();
 
-  const {
-    data: posts,
-    isPending,
-    error,
-    isError,
-  } = useQuery({
-    queryKey: ["posts"],
-    queryFn: getPosts,
-  });
-
-  const mutation = useMutation({
-    mutationFn: deletePost,
-
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["posts"] });
-    },
-  });
+  const mutation = usePostRemove();
 
   return (
-    <main className="min-h-screen dark:bg-background dark:text-foreground">
+    <main className="min-h-screen max-w-screen dark:bg-background dark:text-foreground">
       <Header />
-      <div className="flex flex-col items-center gap-4 p-6">
+      <div className="mr-4 flex flex-col items-center gap-4 p-6">
         {isPending && <p>Loading posts...</p>}
         {isError && <p>{error.message}</p>}
         {posts &&

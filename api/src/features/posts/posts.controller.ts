@@ -8,6 +8,7 @@ import {
   updatePostData,
   getPublishedPosts,
   getPublishedPostById,
+  togglePublishPost,
 } from "./posts.service";
 import { postSchema } from "./posts.schema";
 
@@ -72,4 +73,14 @@ export const userPageGetSinglePost_get = async (
   if (!post) throw new HttpError(404, "Post not found");
 
   res.status(200).json(post);
+};
+
+export const togglePublish_patch = async (req: Request, res: Response) => {
+  const postId = Number(req.params.id);
+
+  const updatedPost = await togglePublishPost(postId);
+
+  if (!updatedPost) throw new HttpError(404, "Post not found");
+
+  res.status(200).json(updatedPost);
 };

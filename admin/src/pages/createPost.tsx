@@ -1,6 +1,10 @@
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { Editor } from "@tinymce/tinymce-react";
 import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Field, FieldGroup } from "@/components/ui/field";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 
 export type FormFields = {
   title: string;
@@ -12,7 +16,13 @@ export type FormFields = {
 
 export default function CreatePost() {
   const navigate = useNavigate();
-  const { register, control, handleSubmit, setError } = useForm<FormFields>();
+  const {
+    register,
+    control,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm<FormFields>();
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     try {
@@ -25,9 +35,10 @@ export default function CreatePost() {
       });
 
       if (!res.ok) {
+        const body = await res.json().catch(() => null);
         setError("root", {
           type: "server",
-          message: "Failed to create the post.",
+          message: body?.message ?? "Failed to create the post.",
         });
         return;
       }
@@ -39,71 +50,65 @@ export default function CreatePost() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-800 flex items-center justify-center">
-      <form
-        className="mx-auto max-w-2xl space-y-4 p-4"
-        onSubmit={handleSubmit(onSubmit)}
-      >
-        <h1 className="text-2xl font-bold text-white">Create a new Blog</h1>
-        <input
-          {...register("title", { required: true, pattern: /^[A-Za-z0-9 ]+$/ })}
-          className="w-full rounded border border-gray-600 bg-gray-800 p-2 text-white"
-          placeholder="Title"
-        />
-
-        <input
-          {...register("thumbnailUrl", { required: true })}
-          className="w-full rounded border border-gray-600 bg-gray-800 p-2 text-white"
-          placeholder="https://media2.dev.to/dynamic/image/width=1000..."
-        />
-
-        <input
-          {...register("description", {
-            required: true,
-            pattern: /^[A-Za-z0-9 ]+$/,
-          })}
-          className="w-full rounded border border-gray-600 bg-gray-800 p-2 text-white"
-          placeholder="Description"
-        />
-
-        <input
-          {...register("seoName", {
-            required: true,
-            pattern: /^[A-Za-z0-9 ]+$/,
-          })}
-          className="w-full rounded border border-gray-600 bg-gray-800 p-2 text-white"
-          placeholder="SEO name"
-        />
-
-        <Controller
-          name="content"
-          control={control}
-          rules={{ required: true }}
-          render={({ field }) => (
-            <Editor
-              apiKey={import.meta.env.VITE_TINYMCE_API_KEY}
-              value={field.value}
-              onEditorChange={(html) => field.onChange(html)}
-              init={{
-                height: 400,
-                menubar: false,
-                skin: "oxide-dark",
-                content_css: "dark",
-                plugins:
-                  "lists link image table code codesample charmap wordcount",
-                toolbar:
-                  "undo redo | blocks | bold italic underline | bullist numlist | link image table codesample | code",
-              }}
-            />
+    <div className="min-h-screen dark:bg-background flex items-center justify-center">
+      <div className="w-full max-w-2xl space-y-4 p-4 flex flex-col">
+        <form className="w-full" onSubmit={handleSubmit(onSubmit)}>
+          <FieldGroup>
+            <Field>
+              <Label htmlFor="title">Title</Label>
+              <Input className="" id="title" {...register("title")} />
+            </Field>
+            <Field>
+              <Label htmlFor="thumbnailUrl">Thumbnail URL</Label>
+              <Input id="thumbnailUrl" {...register("thumbnailUrl")} />
+            </Field>
+            <Field>
+              <Label htmlFor="description">Description</Label>
+              <Input id="description" {...register("description")} />
+            </Field>
+            <Field>
+              <Label htmlFor="seoName">SEO Name</Label>
+              <Input id="seoName" {...register("seoName")} />
+            </Field>
+            <Field>
+              <Controller
+                name="content"
+                control={control}
+                rules={{ required: true }}
+                render={({ field }) => (
+                  <Editor
+                    apiKey={import.meta.env.VITE_TINYMCE_API_KEY}
+                    value={field.value ?? ""}
+                    onEditorChange={(html) => field.onChange(html)}
+                    init={{
+                      height: 400,
+                      menubar: false,
+                      skin: "oxide-dark",
+                      content_css: "dark",
+                      plugins:
+                        "lists link image table code codesample charmap wordcount",
+                      toolbar:
+                        "undo redo | blocks | bold italic underline | bullist numlist | link image table codesample | code",
+                    }}
+                  />
+                )}
+              />
+            </Field>
+          </FieldGroup>
+          {errors.root && (
+            <p role="alert" className="mt-4 text-sm text-destructive">
+              {errors.root.message}
+            </p>
           )}
-        />
-        <button
-          className="rounded bg-blue-500 px-4 py-2 font-semibold hover:bg-blue-600 text-white"
-          type="submit"
-        >
-          Save post
-        </button>
-      </form>
+          <Button
+            variant="default"
+            className="bg-[#D9532C] hover:bg-[#C74B2A] px-4 py-4 mt-4"
+            type="submit"
+          >
+            Save post
+          </Button>
+        </form>
+      </div>
     </div>
   );
 }

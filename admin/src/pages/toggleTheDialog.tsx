@@ -8,8 +8,6 @@ type CardProps = {
   props: Post;
 };
 
-// The dialog "shell": the pencil button and the popup.
-// It has no form logic, so rendering it on every card costs nothing.
 export default function ToggleDialog({ props }: CardProps) {
   return (
     <div>

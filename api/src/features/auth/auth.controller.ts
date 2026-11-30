@@ -62,7 +62,9 @@ export const login_post = async (req: Request, res: Response) => {
 };
 
 export const protectRoutesHandler_get = (req: Request, res: Response) => {
-  return res.status(200).json(res.locals.userId);
+  return res
+    .status(200)
+    .json({ userId: res.locals.userId, role: res.locals.role });
 };
 
 export const logout_get = async (req: Request, res: Response) => {

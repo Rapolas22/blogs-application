@@ -88,3 +88,20 @@ export function getPublishedPostById(paramsId: number) {
     },
   });
 }
+
+export async function togglePublishPost(paramsId: number) {
+  const currentPost = await getPostById(paramsId);
+
+  if (!currentPost) {
+    throw new Error("Post not found");
+  }
+
+  return prisma.post.update({
+    where: {
+      id: paramsId,
+    },
+    data: {
+      published: !currentPost.published,
+    },
+  });
+}
