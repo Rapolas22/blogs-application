@@ -33,7 +33,7 @@ export default function PostCard({
         })}
       </time>
 
-      <h3 className="mt-3 font-display text-2xl leading-tight font-bold tracking-tight text-balance">
+      <h3 className="mt-3 truncate font-display text-2xl leading-tight font-bold tracking-tight text-balance md:overflow-clip">
         {/* The ::after on this link stretches over the whole key,
             so clicking anywhere on it opens the post. */}
         <a

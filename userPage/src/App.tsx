@@ -28,10 +28,9 @@ export function App() {
               </div>
             }
           />
-          <Route element={<ProtectedRoutes />}>
-            <Route path="user/posts/:id" element={<ViewBlog />} />
-          </Route>
+          <Route element={<ProtectedRoutes />}></Route>
 
+          <Route path="user/posts/:id" element={<ViewBlog />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/signin" element={<SignIn />} />
         </Routes>

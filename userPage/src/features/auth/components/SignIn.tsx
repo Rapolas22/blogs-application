@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom"
 import { sendLoginDataToApi } from "../api.ts"
 import Logo from "@/components/logo"
 import ThemeSwitcher from "@/features/theme/ThemeSwitcher"
+import { useQueryClient } from "@tanstack/react-query"
 
 const schema = z.object({
   email: z.email("Invalid email").min(1, "Email field cannot be empty"),
@@ -18,6 +19,7 @@ const schema = z.object({
 type FormFields = z.infer<typeof schema>
 
 export default function LoginPage() {
+  const queryClient = useQueryClient()
   const navigate = useNavigate()
 
   const {
@@ -32,6 +34,7 @@ export default function LoginPage() {
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     try {
       await sendLoginDataToApi(data)
+      queryClient.invalidateQueries({ queryKey: ["me"] })
       navigate("/")
     } catch {
       setError("root", { message: "Wrong email or password" })

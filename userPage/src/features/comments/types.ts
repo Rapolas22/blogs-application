@@ -6,7 +6,3 @@ export type Comment = {
   postId: number
   user: { name: string | null }
 }
-
-type FormValues = {
-  content: string
-}

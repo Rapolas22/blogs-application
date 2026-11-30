@@ -3,13 +3,16 @@ import { useForm } from "react-hook-form"
 import { useCreateComment } from "../hooks/useCreateComments"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
+import { useMe } from "@/components/header.hook"
+import { useNavigate } from "react-router-dom"
 
 type CommentFormValues = {
   content: string
 }
 
-// Shown at the bottom of the comments, always visible (no popup).
 export function CommentForm({ postId }: { postId: string }) {
+  const navigate = useNavigate()
+  const { data: user } = useMe()
   const { register, handleSubmit, reset } = useForm<CommentFormValues>({
     defaultValues: { content: "" },
   })
@@ -20,7 +23,6 @@ export function CommentForm({ postId }: { postId: string }) {
     <form
       onSubmit={handleSubmit((values) =>
         mutation.mutate(values.content, {
-          // empty the box once the comment is saved
           onSuccess: () => reset(),
         })
       )}
@@ -39,9 +41,20 @@ export function CommentForm({ postId }: { postId: string }) {
         </p>
       )}
       <div className="mt-3 flex justify-end">
-        <Button type="submit" size="lg" disabled={mutation.isPending}>
-          {mutation.isPending ? "Posting…" : "Post comment"}
-        </Button>
+        {user ? (
+          <Button type="submit" size="lg" disabled={mutation.isPending}>
+            {mutation.isPending ? "Posting…" : "Post comment"}
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            size="lg"
+            disabled={mutation.isPending}
+            onClick={() => navigate("/signin")}
+          >
+            Sign in to comment
+          </Button>
+        )}
       </div>
     </form>
   )

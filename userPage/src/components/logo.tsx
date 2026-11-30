@@ -1,6 +1,3 @@
-// The Homerow mark: one keycap with a homing bar, the little bump
-// on the F and J keys that your fingers find without looking.
-// It uses the theme colours, so it changes with the colourway.
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
@@ -29,9 +26,6 @@ export function LogoMark({ className }: { className?: string }) {
   )
 }
 
-// The mark next to the name. Used in the header and on the sign-in pages.
-// hideNameOnSmall: on very narrow phones (under 380px) show only the mark,
-// so the header still has room for the theme keys and the menu button.
 export default function Logo({
   className,
   hideNameOnSmall = false,

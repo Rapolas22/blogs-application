@@ -66,7 +66,6 @@ export default function ViewBlog() {
   )
 }
 
-// A centred line of text for the loading and error states.
 function StatusMessage({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-background px-5 text-muted-foreground">

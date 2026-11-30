@@ -8,7 +8,7 @@ function BlogData({
 }) {
   return (
     <article className="pt-10">
-      <h1 className="font-display text-4xl leading-[1.02] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl">
+      <h1 className="overflow-break-words font-display text-4xl leading-[1.02] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl">
         {title ?? ""}
       </h1>
       <time dateTime={createdAt} className="mt-4 block text-muted-foreground">

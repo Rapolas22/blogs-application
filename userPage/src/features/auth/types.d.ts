@@ -8,3 +8,8 @@ export interface loginProps {
   email: string
   password: string
 }
+
+export interface authProps {
+  userId: number
+  role: "ADMIN" | "USER"
+}
